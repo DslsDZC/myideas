@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <defs>
+    <pattern id="n30" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="1" fill="#3a3a4a" opacity="0.5"/>
+    </pattern>
+  </defs>
+  <rect x="2" y="2" width="28" height="28" fill="#1a1a2a"/>
+  <rect x="2" y="2" width="28" height="28" fill="#2a2a3a" opacity="0.7"/>
+  <rect x="2" y="2" width="28" height="28" fill="url(#n30)"/>
+  <!-- 禁止符号 -->
+  <circle cx="16" cy="16" r="8" fill="none" stroke="#aa4455" stroke-width="2" opacity="0.4"/>
+  <line x1="10" y1="10" x2="22" y2="22" stroke="#aa4455" stroke-width="2" opacity="0.4"/>
+  <!-- 边界文字 -->
+  <text x="16" y="28" font-family="monospace" font-size="5" fill="#aa4455" opacity="0.3" text-anchor="middle">BOUND</text>
+  <rect x="2" y="2" width="28" height="28" fill="none" stroke="#1a1a2a" stroke-width="2"/>
+</svg>

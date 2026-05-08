@@ -1,0 +1,15 @@
+# dzip 依赖
+# 核心依赖
+androguard>=3.4.0      # APK解析
+rarfile>=4.0           # RAR格式支持
+py7zr>=0.20.0          # 7z格式支持
+
+# 可选依赖（增强功能）
+# lxml>=4.9.0           # XML处理
+# pillow>=10.0.0        # 图像处理
+# python-magic>=0.4.27  # 文件类型检测
+
+# 开发依赖
+# pytest>=7.0.0
+# black>=23.0.0
+# flake8>=6.0.0

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <rect x="2" y="2" width="28" height="28" fill="#2a2a3a" opacity="0.3"/>
+  <!-- 心形碎片 -->
+  <path d="M 16,10 C 14,8 10,8 10,12 C 10,16 16,20 16,22 C 16,20 22,16 22,12 C 22,8 18,8 16,10 Z" fill="#ff88aa" opacity="0.6"/>
+  <path d="M 16,10 C 14,8 10,8 10,12 C 10,16 16,20 16,22 C 16,20 22,16 22,12 C 22,8 18,8 16,10 Z" fill="none" stroke="#ffaacc" stroke-width="1" opacity="0.8"/>
+  <!-- 外围光晕 -->
+  <circle cx="16" cy="15" r="8" fill="none" stroke="#ffaacc" stroke-width="1" opacity="0.25"/>
+  <rect x="2" y="2" width="28" height="28" fill="none" stroke="#4a4a5a" stroke-width="1" opacity="0.3"/>
+</svg>

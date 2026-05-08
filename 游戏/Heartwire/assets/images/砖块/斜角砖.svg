@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <defs>
+    <pattern id="n6" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="1" fill="#5a4a38" opacity="0.5"/>
+      <rect x="2" y="1" width="1" height="1" fill="#3a2e22" opacity="0.4"/>
+    </pattern>
+  </defs>
+  <path d="M 2,2 L 20,2 L 20,20 L 2,30 Z" fill="#4c3e2e"/>
+  <path d="M 2,2 L 20,2 L 20,20 L 2,30 Z" fill="#6e5c46" opacity="0.8"/>
+  <path d="M 2,2 L 20,2 L 20,20 L 2,30 Z" fill="url(#n6)"/>
+  <path d="M 2,2 L 20,2 L 20,20 L 2,30 Z" fill="none" stroke="#2a1e14" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="20" y1="2" x2="2" y2="30" stroke="#9a8a76" stroke-width="1.5" opacity="0.4"/>
+</svg>

@@ -1,0 +1,18 @@
+# saber 中文语言包
+welcome = saber - 侦察与攻击一体化工具
+usage = 用法: saber ? <目标>         全量侦察
+      saber go <服务> <目标>  专项攻击
+remote_file = 检测到远程文件: {}
+local_file = 检测到本地文件: {}
+network_target = 检测到网络目标: {}
+unknown_target = 无法识别目标类型: {}
+invalid_args = 参数不足，请提供目标
+unknown_cmd = 未知命令: {}
+downloading = 正在下载文件...
+download_done = 下载完成，大小: {} 字节
+analyze_start = 开始分析文件: {}
+scan_start = 开始网络扫描...
+attack_not_ready = 攻击模块尚未实现
+agent_connect = 连接 Agent {}:{} 获取文件: {}
+password_prompt = 密码 > 
+username_prompt = 用户名: 

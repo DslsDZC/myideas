@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音频图像传输 · 全参数可调 + 频谱图</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #fff;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .panel {
+            flex: 1;
+            min-width: 380px;
+        }
+        h2 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+        .input-group {
+            margin-bottom: 12px;
+        }
+        label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+        input, button {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            background: #fff;
+            font-size: 0.9rem;
+        }
+        button {
+            cursor: pointer;
+            background: #f0f0f0;
+            margin-top: 8px;
+        }
+        button.primary {
+            background: #000;
+            color: #fff;
+            border: none;
+        }
+        .param-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .param-row .input-group {
+            flex: 1;
+            min-width: 100px;
+        }
+        .preview {
+            margin-top: 16px;
+            border: 1px solid #eee;
+            padding: 10px;
+            text-align: center;
+            min-height: 150px;
+        }
+        .preview img {
+            max-width: 100%;
+            max-height: 200px;
+        }
+        .status {
+            margin-top: 12px;
+            font-size: 0.8rem;
+            color: #666;
+            padding: 6px;
+            background: #f9f9f9;
+        }
+        canvas {
+            margin-top: 16px;
+            width: 100%;
+            height: 150px;
+            background: #1a1a2e;
+            display: block;
+        }
+        hr {
+            margin: 20px 0;
+        }
+        @media (max-width: 700px) {
+            .container { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- 发射端 -->
+    <div class="panel">
+        <h2>发射端</h2>
+        <div class="input-group">
+            <label>密码 (8位数字)</label>
+            <input type="password" id="txPassword" maxlength="8" value="12345678">
+        </div>
+        <div class="param-row">
+            <div class="input-group"><label>时长(秒)</label><input type="number" id="txDuration" value="10" step="0.5"></div>
+            <div class="input-group"><label>扩频因子</label><input type="number" id="txSpreadFactor" value="32" step="8"></div>
+            <div class="input-group"><label>子带数量</label><input type="number" id="txNumSubbands" value="4" step="1"></div>
+        </div>
+        <div class="param-row">
+            <div class="input-group"><label>符号率(Hz)</label><input type="number" id="txSymbolRate" value="2000" step="100"></div>
+            <div class="input-group"><label>滚降系数</label><input type="number" id="txRolloff" value="0.35" step="0.05"></div>
+        </div>
+        <div class="param-row">
+            <div class="input-group"><label>子带起始(Hz)</label><input type="number" id="txSubbandStart" value="500" step="100"></div>
+            <div class="input-group"><label>子带结束(Hz)</label><input type="number" id="txSubbandEnd" value="19000" step="100"></div>
+        </div>
+        <div class="input-group">
+            <label>图片</label>
+            <input type="file" id="imageInput" accept="image/*">
+        </div>
+        <button id="sendRealtimeBtn" class="primary">实时发送</button>
+        <button id="saveAudioBtn">保存音频文件</button>
+        <div class="preview">
+            <div id="txPlaceholder">未选择图片</div>
+            <img id="txImg" style="display:none;">
+        </div>
+        <div class="status" id="txStatus">就绪</div>
+    </div>
+
+    <!-- 接收端 -->
+    <div class="panel">
+        <h2>接收端</h2>
+        <div class="input-group">
+            <label>密码 (8位数字)</label>
+            <input type="password" id="rxPassword" maxlength="8" value="12345678">
+        </div>
+        <div class="param-row">
+            <div class="input-group"><label>时长(秒)</label><input type="number" id="rxDuration" value="10" step="0.5"></div>
+            <div class="input-group"><label>扩频因子</label><input type="number" id="rxSpreadFactor" value="32" step="8"></div>
+            <div class="input-group"><label>子带数量</label><input type="number" id="rxNumSubbands" value="4" step="1"></div>
+        </div>
+        <div class="param-row">
+            <div class="input-group"><label>符号率(Hz)</label><input type="number" id="rxSymbolRate" value="2000" step="100"></div>
+            <div class="input-group"><label>滚降系数</label><input type="number" id="rxRolloff" value="0.35" step="0.05"></div>
+        </div>
+        <div class="param-row">
+            <div class="input-group"><label>子带起始(Hz)</label><input type="number" id="rxSubbandStart" value="500" step="100"></div>
+            <div class="input-group"><label>子带结束(Hz)</label><input type="number" id="rxSubbandEnd" value="19000" step="100"></div>
+        </div>
+        <button id="startRealtimeRx" class="primary">实时接收</button>
+        <button id="stopRealtimeRx" disabled>停止</button>
+        <button id="loadAudioBtn">加载音频文件</button>
+        <input type="file" id="audioFileInput" accept="audio/*" style="display:none;">
+        <div class="preview">
+            <div id="rxPlaceholder">等待接收图片</div>
+            <img id="rxImg" style="display:none;">
+        </div>
+        <canvas id="spectrumCanvas" width="800" height="150" style="width:100%; height:150px;"></canvas>
+        <div class="status" id="rxStatus">就绪</div>
+    </div>
+</div>
+
+<script>
+    // DOM 元素
+    const txPassword = document.getElementById('txPassword');
+    const txDuration = document.getElementById('txDuration');
+    const txSpreadFactor = document.getElementById('txSpreadFactor');
+    const txNumSubbands = document.getElementById('txNumSubbands');
+    const txSymbolRate = document.getElementById('txSymbolRate');
+    const txRolloff = document.getElementById('txRolloff');
+    const txSubbandStart = document.getElementById('txSubbandStart');
+    const txSubbandEnd = document.getElementById('txSubbandEnd');
+    const rxPassword = document.getElementById('rxPassword');
+    const rxDuration = document.getElementById('rxDuration');
+    const rxSpreadFactor = document.getElementById('rxSpreadFactor');
+    const rxNumSubbands = document.getElementById('rxNumSubbands');
+    const rxSymbolRate = document.getElementById('rxSymbolRate');
+    const rxRolloff = document.getElementById('rxRolloff');
+    const rxSubbandStart = document.getElementById('rxSubbandStart');
+    const rxSubbandEnd = document.getElementById('rxSubbandEnd');
+    const imageInput = document.getElementById('imageInput');
+    const txImg = document.getElementById('txImg');
+    const txPlaceholder = document.getElementById('txPlaceholder');
+    const txStatus = document.getElementById('txStatus');
+    const sendRealtimeBtn = document.getElementById('sendRealtimeBtn');
+    const saveAudioBtn = document.getElementById('saveAudioBtn');
+    const startRealtimeRx = document.getElementById('startRealtimeRx');
+    const stopRealtimeRx = document.getElementById('stopRealtimeRx');
+    const loadAudioBtn = document.getElementById('loadAudioBtn');
+    const audioFileInput = document.getElementById('audioFileInput');
+    const rxImg = document.getElementById('rxImg');
+    const rxPlaceholder = document.getElementById('rxPlaceholder');
+    const rxStatus = document.getElementById('rxStatus');
+    const spectrumCanvas = document.getElementById('spectrumCanvas');
+    const ctx = spectrumCanvas.getContext('2d');
+
+    // 全局变量
+    let wsTx = null;
+    let audioContext = null;
+    let currentCompressedBase64 = null;
+
+    // 接收端专用
+    let rxAudioContext = null;
+    let sourceNode = null;
+    let scriptNode = null;
+    let analyserNode = null;
+    let rxWebSocket = null;
+    let recording = false;
+    let stopTimeout = null;
+    let animationId = null;
+
+    // 图片选择与压缩
+    imageInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                txImg.src = ev.target.result;
+                txImg.style.display = 'block';
+                txPlaceholder.style.display = 'none';
+                uploadAndCompress(file);
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    async function uploadAndCompress(file) {
+        txStatus.innerText = '压缩中...';
+        const formData = new FormData();
+        formData.append('image', file);
+        try {
+            const res = await fetch('/compress', { method: 'POST', body: formData });
+            const json = await res.json();
+            currentCompressedBase64 = json.data;
+            txStatus.innerText = '压缩完成，可发送';
+        } catch (err) {
+            txStatus.innerText = '压缩失败';
+            console.error(err);
+        }
+    }
+
+    // 获取发射端参数
+    function getTxParams() {
+        return {
+            password: txPassword.value.trim(),
+            duration_sec: parseFloat(txDuration.value),
+            spread_factor: parseInt(txSpreadFactor.value),
+            num_subbands: parseInt(txNumSubbands.value),
+            symbol_rate: parseFloat(txSymbolRate.value),
+            rolloff: parseFloat(txRolloff.value),
+            subband_start: parseFloat(txSubbandStart.value),
+            subband_end: parseFloat(txSubbandEnd.value)
+        };
+    }
+
+    // 获取接收端参数
+    function getRxParams() {
+        return {
+            password: rxPassword.value.trim(),
+            duration_sec: parseFloat(rxDuration.value),
+            spread_factor: parseInt(rxSpreadFactor.value),
+            num_subbands: parseInt(rxNumSubbands.value),
+            symbol_rate: parseFloat(rxSymbolRate.value),
+            rolloff: parseFloat(rxRolloff.value),
+            subband_start: parseFloat(rxSubbandStart.value),
+            subband_end: parseFloat(rxSubbandEnd.value)
+        };
+    }
+
+    // 保存音频文件
+    saveAudioBtn.addEventListener('click', async () => {
+        if (!currentCompressedBase64) {
+            txStatus.innerText = '请先选择图片';
+            return;
+        }
+        const params = getTxParams();
+        if (params.password.length !== 8 || !/^\d+$/.test(params.password)) {
+            txStatus.innerText = '密码必须为8位数字';
+            return;
+        }
+        if (isNaN(params.duration_sec) || params.duration_sec <= 0 ||
+            isNaN(params.spread_factor) || params.spread_factor <= 0 ||
+            isNaN(params.num_subbands) || params.num_subbands <= 0 ||
+            isNaN(params.symbol_rate) || params.symbol_rate <= 0 ||
+            isNaN(params.rolloff) || params.rolloff <= 0 ||
+            isNaN(params.subband_start) || params.subband_start <= 0 ||
+            isNaN(params.subband_end) || params.subband_end <= 0 ||
+            params.subband_start >= params.subband_end) {
+            txStatus.innerText = '参数无效，请检查输入';
+            return;
+        }
+
+        txStatus.innerText = '生成音频中...';
+        try {
+            const res = await fetch('/encode', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ compressed: currentCompressedBase64, ...params })
+            });
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'image_transfer.wav';
+            a.click();
+            URL.revokeObjectURL(url);
+            txStatus.innerText = '音频已下载';
+        } catch (err) {
+            txStatus.innerText = '生成失败';
+            console.error(err);
+        }
+    });
+
+    // 实时发送（缓冲播放）
+    sendRealtimeBtn.addEventListener('click', async () => {
+        if (!currentCompressedBase64) {
+            txStatus.innerText = '请先选择图片';
+            return;
+        }
+        const params = getTxParams();
+        if (params.password.length !== 8 || !/^\d+$/.test(params.password)) {
+            txStatus.innerText = '密码必须为8位数字';
+            return;
+        }
+        if (isNaN(params.duration_sec) || params.duration_sec <= 0 ||
+            isNaN(params.spread_factor) || params.spread_factor <= 0 ||
+            isNaN(params.num_subbands) || params.num_subbands <= 0 ||
+            isNaN(params.symbol_rate) || params.symbol_rate <= 0 ||
+            isNaN(params.rolloff) || params.rolloff <= 0 ||
+            isNaN(params.subband_start) || params.subband_start <= 0 ||
+            isNaN(params.subband_end) || params.subband_end <= 0 ||
+            params.subband_start >= params.subband_end) {
+            txStatus.innerText = '参数无效，请检查输入';
+            return;
+        }
+
+        if (wsTx && wsTx.readyState === WebSocket.OPEN) wsTx.close();
+        txStatus.innerText = '连接中...';
+        wsTx = new WebSocket(`ws://${window.location.host}/tx_stream`);
+        wsTx.binaryType = 'arraybuffer';
+
+        // 缓冲播放相关变量
+        let audioBufferList = [];          // 存储接收到的 Int16Array
+        let totalLength = 0;
+        let isPlaying = false;
+        let playScheduled = false;
+        let audioCtx = null;
+
+        wsTx.onopen = () => {
+            txStatus.innerText = '发送中（缓冲3秒后播放）...';
+            const msg = JSON.stringify({ compressed: currentCompressedBase64, ...params });
+            wsTx.send(msg);
+        };
+
+        wsTx.onmessage = async (event) => {
+            const audioData = event.data;
+            const int16 = new Int16Array(audioData);
+            audioBufferList.push(int16);
+            totalLength += int16.length;
+
+            // 如果还未开始播放且缓冲数据足够 3 秒（48000 * 3 = 144000 samples）
+            if (!isPlaying && totalLength >= 48000 * 3) {
+                isPlaying = true;
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    await audioCtx.resume();
+                }
+                // 合并所有缓冲数据
+                const fullArray = new Int16Array(totalLength);
+                let offset = 0;
+                for (const chunk of audioBufferList) {
+                    fullArray.set(chunk, offset);
+                    offset += chunk.length;
+                }
+                // 转换为 Float32
+                const float32 = new Float32Array(fullArray.length);
+                for (let i = 0; i < fullArray.length; i++) float32[i] = fullArray[i] / 32768.0;
+                const buffer = audioCtx.createBuffer(1, float32.length, 48000);
+                buffer.copyToChannel(float32, 0);
+                const source = audioCtx.createBufferSource();
+                source.buffer = buffer;
+                source.connect(audioCtx.destination);
+                source.start();
+                txStatus.innerText = '播放中...';
+                // 清空已播放数据
+                audioBufferList = [];
+                totalLength = 0;
+                // 播放结束后状态更新
+                source.onended = () => {
+                    if (audioBufferList.length === 0) txStatus.innerText = '发送完成';
+                    else isPlaying = false; // 允许后续再播放
+                };
+            }
+        };
+
+        wsTx.onclose = () => { if (!isPlaying) txStatus.innerText = '发送完成'; };
+        wsTx.onerror = () => { txStatus.innerText = '发送错误'; };
+    });
+
+    // 实时接收（带频谱图）
+    startRealtimeRx.addEventListener('click', async () => {
+        const params = getRxParams();
+        if (params.password.length !== 8 || !/^\d+$/.test(params.password)) {
+            rxStatus.innerText = '密码必须为8位数字';
+            return;
+        }
+        if (recording) {
+            rxStatus.innerText = '已在录音中';
+            return;
+        }
+        if (rxWebSocket && rxWebSocket.readyState === WebSocket.OPEN) rxWebSocket.close();
+
+        rxWebSocket = new WebSocket(`ws://${window.location.host}/rx_stream`);
+        rxWebSocket.binaryType = 'arraybuffer';
+
+        rxWebSocket.onopen = async () => {
+            // 发送参数 JSON
+            rxWebSocket.send(JSON.stringify(params));
+            rxStatus.innerText = '请求麦克风...';
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                rxAudioContext = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000 });
+                const source = rxAudioContext.createMediaStreamSource(stream);
+
+                // 创建分析器用于频谱
+                analyserNode = rxAudioContext.createAnalyser();
+                analyserNode.fftSize = 256;
+                const bufferLength = analyserNode.frequencyBinCount;
+                const dataArray = new Uint8Array(bufferLength);
+
+                // 绘制频谱
+                function drawSpectrum() {
+                    if (!analyserNode) return;
+                    analyserNode.getByteFrequencyData(dataArray);
+                    ctx.fillStyle = '#1a1a2e';
+                    ctx.fillRect(0, 0, spectrumCanvas.width, spectrumCanvas.height);
+                    const barWidth = spectrumCanvas.width / bufferLength;
+                    let x = 0;
+                    for (let i = 0; i < bufferLength; i++) {
+                        const barHeight = dataArray[i] / 255 * spectrumCanvas.height;
+                        ctx.fillStyle = `hsl(${i * 360 / bufferLength}, 100%, 50%)`;
+                        ctx.fillRect(x, spectrumCanvas.height - barHeight, barWidth - 1, barHeight);
+                        x += barWidth;
+                    }
+                    animationId = requestAnimationFrame(drawSpectrum);
+                }
+                drawSpectrum();
+
+                // 录音处理
+                const bufferSize = 4096;
+                scriptNode = rxAudioContext.createScriptProcessor(bufferSize, 1, 1);
+                scriptNode.onaudioprocess = (event) => {
+                    if (!recording) return;
+                    const inputData = event.inputBuffer.getChannelData(0);
+                    const int16Data = new Int16Array(inputData.length);
+                    for (let i = 0; i < inputData.length; i++) {
+                        int16Data[i] = Math.max(-32768, Math.min(32767, Math.floor(inputData[i] * 32767)));
+                    }
+                    if (rxWebSocket && rxWebSocket.readyState === WebSocket.OPEN) {
+                        rxWebSocket.send(int16Data.buffer);
+                    }
+                };
+                source.connect(analyserNode);
+                source.connect(scriptNode);
+                scriptNode.connect(rxAudioContext.destination);
+                recording = true;
+                startRealtimeRx.disabled = true;
+                stopRealtimeRx.disabled = false;
+                rxStatus.innerText = '录音中 (10秒后自动停止)...';
+                if (stopTimeout) clearTimeout(stopTimeout);
+                stopTimeout = setTimeout(() => {
+                    if (recording) stopRecording();
+                }, params.duration_sec * 1000);
+            } catch (err) {
+                rxStatus.innerText = '无法获取麦克风权限';
+                console.error(err);
+                rxWebSocket.close();
+            }
+        };
+
+        rxWebSocket.onmessage = (event) => {
+            const imgBase64 = event.data;
+            if (imgBase64 === 'error') {
+                rxStatus.innerText = '解码失败';
+            } else {
+                rxImg.src = `data:image/jpeg;base64,${imgBase64}`;
+                rxImg.style.display = 'block';
+                rxPlaceholder.style.display = 'none';
+                rxStatus.innerText = '接收成功';
+            }
+            if (rxWebSocket) rxWebSocket.close();
+        };
+
+        rxWebSocket.onclose = () => {
+            if (!rxImg.src) rxStatus.innerText = '未接收到图片';
+            startRealtimeRx.disabled = false;
+            stopRealtimeRx.disabled = true;
+            recording = false;
+        };
+        rxWebSocket.onerror = () => {
+            rxStatus.innerText = '接收错误';
+        };
+    });
+
+    function stopRecording() {
+        if (!recording) return;
+        recording = false;
+        if (scriptNode) {
+            scriptNode.disconnect();
+            scriptNode = null;
+        }
+        if (analyserNode) {
+            analyserNode.disconnect();
+            analyserNode = null;
+        }
+        if (rxAudioContext) {
+            rxAudioContext.close();
+            rxAudioContext = null;
+        }
+        if (stopTimeout) clearTimeout(stopTimeout);
+        if (rxWebSocket && rxWebSocket.readyState === WebSocket.OPEN) {
+            rxWebSocket.send("END");
+        }
+        if (animationId) cancelAnimationFrame(animationId);
+        rxStatus.innerText = '录音已停止，等待解码...';
+        startRealtimeRx.disabled = false;
+        stopRealtimeRx.disabled = true;
+    }
+
+    stopRealtimeRx.addEventListener('click', () => {
+        stopRecording();
+    });
+
+    // 加载音频文件解码
+    loadAudioBtn.addEventListener('click', () => {
+        audioFileInput.click();
+    });
+    audioFileInput.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const params = getRxParams();
+        if (params.password.length !== 8 || !/^\d+$/.test(params.password)) {
+            rxStatus.innerText = '密码必须为8位数字';
+            return;
+        }
+        rxStatus.innerText = '解码中...';
+        const formData = new FormData();
+        formData.append('audio', file);
+        for (const [key, val] of Object.entries(params)) {
+            formData.append(key, val);
+        }
+        try {
+            const res = await fetch('/decode', { method: 'POST', body: formData });
+            const json = await res.json();
+            if (json.image) {
+                rxImg.src = `data:image/jpeg;base64,${json.image}`;
+                rxImg.style.display = 'block';
+                rxPlaceholder.style.display = 'none';
+                rxStatus.innerText = '解码成功';
+            } else {
+                rxStatus.innerText = '解码失败';
+            }
+        } catch (err) {
+            rxStatus.innerText = '解码出错';
+            console.error(err);
+        }
+    });
+</script>
+</body>
+</html>

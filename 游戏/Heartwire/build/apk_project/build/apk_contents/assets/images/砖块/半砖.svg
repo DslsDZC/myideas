@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <defs>
+    <pattern id="n4" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="1" fill="#5a4a38" opacity="0.5"/>
+      <rect x="2" y="1" width="1" height="1" fill="#3a2e22" opacity="0.4"/>
+    </pattern>
+  </defs>
+  <rect x="2" y="16" width="28" height="14" fill="#4c3e2e"/>
+  <rect x="2" y="16" width="28" height="14" fill="#6e5c46" opacity="0.8"/>
+  <rect x="2" y="16" width="28" height="14" fill="url(#n4)"/>
+  <rect x="2" y="16" width="28" height="14" fill="none" stroke="#2a1e14" stroke-width="2"/>
+  <path d="M 2,16 L 5,15 L 8,17 L 12,14 L 16,16 L 20,15 L 24,17 L 28,14 L 30,16" fill="none" stroke="#2a1e14" stroke-width="1.5"/>
+  <line x1="2" y1="16" x2="30" y2="16" stroke="#8a7660" stroke-width="1" opacity="0.4"/>
+</svg>

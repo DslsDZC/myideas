@@ -1,0 +1,110 @@
+{
+  "game": {
+    "name": "心之连结",
+    "name_en": "Heartwire",
+    "version": "0.1.0",
+    "target_fps": 60,
+    "pixel_size": 4
+  },
+  
+  "display": {
+    "window_width": 1280,
+    "window_height": 720,
+    "fullscreen": false,
+    "vsync": true,
+    "render_scale": 1.0
+  },
+  
+  "audio": {
+    "master_volume": 0.8,
+    "music_volume": 0.8,
+    "sfx_volume": 1.0,
+    "ambient_volume": 0.5
+  },
+  
+  "input": {
+    "sensitivity": 1.0,
+    "touch_sensitivity": 1.2,
+    "gyroscope_enabled": true,
+    "gyroscope_sensitivity": 1.0
+  },
+  
+  "line": {
+    "base_thickness": 2.0,
+    "glow_intensity": 0.5,
+    "tremor_max": 5.0,
+    "hesitation_threshold": 3.0,
+    "too_fast_threshold": 500.0,
+    "edge_break_threshold": 2.0
+  },
+  
+  "node": {
+    "default_radius": 8.0,
+    "hidden_radius_multiplier": 1.2,
+    "glow_phase_speed": 2.0
+  },
+  
+  "world": {
+    "max_nodes": 256,
+    "max_connections": 512,
+    "max_memories": 4096,
+    "max_worlds": 16,
+    "world_tick_rate": 60
+  },
+  
+  "ai": {
+    "enabled": false,
+    "mode": "local",
+    "api_endpoint": "",
+    "api_key": "",
+    "request_timeout": 10,
+    "max_tokens": 512,
+    "temperature": 0.7,
+    
+    "local_decision": {
+      "enabled": true,
+      "decision_interval": 5.0,
+      "max_iterations": 3,
+      "confidence_threshold": 0.8
+    },
+    
+    "external_decision": {
+      "enabled": false,
+      "cache_responses": true,
+      "fallback_to_local": true
+    },
+    
+    "experience_signatures": {
+      "text_offset_probability": 0.15,
+      "pixel_tremor_max": 2.0,
+      "noise_layer_volume": 0.05
+    }
+  },
+  
+  "save": {
+    "auto_save": true,
+    "auto_save_interval": 300,
+    "max_slots": 5,
+    "save_path": "saves/"
+  },
+  
+  "debug": {
+    "show_fps": false,
+    "show_colliders": false,
+    "log_level": "info",
+    "enable_console": false
+  },
+  "rendering": {
+    "quality": "enhanced",
+    "enable_batching": true,
+    "enable_culling": true,
+    "enable_particles": true,
+    "enable_fog": true,
+    "enable_glows": true,
+    "anti_aliased_lines": true,
+    "pixel_art_shading": true,
+    "target_fps": 700,
+    "vsync": false,
+    "priority": "performance"
+  }
+}

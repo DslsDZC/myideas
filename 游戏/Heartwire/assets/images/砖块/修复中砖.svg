@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <defs>
+    <pattern id="n21" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="1" fill="#5a4a38" opacity="0.4"/>
+    </pattern>
+  </defs>
+  <!-- 左侧：未修复 -->
+  <rect x="2" y="2" width="14" height="28" fill="#4c3e2e"/>
+  <rect x="2" y="2" width="14" height="28" fill="#6e5c46" opacity="0.6"/>
+  <rect x="2" y="2" width="14" height="28" fill="url(#n21)"/>
+  <!-- 右侧：已修复发光 -->
+  <rect x="16" y="2" width="14" height="28" fill="#4a3a2a"/>
+  <rect x="16" y="2" width="14" height="28" fill="#cc9944" opacity="0.5"/>
+  <rect x="16" y="2" width="14" height="28" fill="url(#n21)"/>
+  <!-- 发光脉纹 -->
+  <line x1="20" y1="6" x2="20" y2="26" stroke="#ffddaa" stroke-width="1.5" opacity="0.5"/>
+  <line x1="24" y1="8" x2="24" y2="22" stroke="#ffddaa" stroke-width="1" opacity="0.3"/>
+  <!-- 过渡裂缝 -->
+  <line x1="16" y1="2" x2="16" y2="30" stroke="#ffddaa" stroke-width="1.5" opacity="0.6" stroke-dasharray="3,2"/>
+  <rect x="2" y="2" width="28" height="28" fill="none" stroke="#2a1e14" stroke-width="2"/>
+</svg>

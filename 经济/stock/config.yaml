@@ -1,0 +1,38 @@
+system:
+  mode: "full"
+  language: "zh"
+  output_dir: "./output"
+  data_dir: "./data"
+
+data:
+  providers:
+    - name: "yfinance"
+      enabled: true
+    - name: "akshare"
+      enabled: true
+    - name: "finnhub"
+      enabled: true
+      api_key: "${FINNHUB_KEY}"
+  cache:
+    type: "parquet"
+    path: "./data_cache"
+    expire_days: 7
+
+factors:
+  universe: ["AAPL", "MSFT", "GOOGL"]
+  enabled_categories: ["technical", "sentiment", "fundamental"]
+  min_data_points: 20
+
+backtest:
+  initial_capital: 100000
+  start_date: "2023-01-01"
+  end_date: "2024-12-31"
+  benchmark: "SPY"
+  commission_rate: 0.001
+  slippage_rate: 0.001
+
+report:
+  template: "professional"
+  include_charts: true
+  chart_dpi: 150
+  include_debate_log: false

@@ -1,0 +1,252 @@
+    EXT_MAP = {
+        # ZIP系列
+        '.zip': ('zip', 'ZIP档案', True),
+        '.jar': ('jar', 'Java档案', True),
+        '.war': ('jar', 'Web应用档案', True),
+        '.ear': ('jar', '企业应用档案', True),
+        '.apk': ('apk', 'Android应用', True),
+        '.ipa': ('ipa', 'iOS应用', True),
+        '.xpi': ('xpi', 'Firefox扩展', True),
+        '.crx': ('crx', 'Chrome扩展', True),
+        '.docx': ('docx', 'Word文档', True),
+        '.xlsx': ('xlsx', 'Excel文档', True),
+        '.pptx': ('pptx', 'PowerPoint文档', True),
+        '.odt': ('odt', 'OpenDocument文本', True),
+        '.ods': ('ods', 'OpenDocument表格', True),
+        '.odp': ('odp', 'OpenDocument演示', True),
+        '.epub': ('epub', '电子书', True),
+        
+        # RAR系列
+        '.rar': ('rar', 'RAR档案', True),
+        '.rev': ('rev', 'RAR恢复卷', True),
+        '.r00': ('rar', 'RAR分卷', True),
+        '.r01': ('rar', 'RAR分卷', True),
+        '.r99': ('rar', 'RAR分卷', True),
+        
+        # 7-Zip系列
+        '.7z': ('7z', '7-Zip档案', True),
+        '.7z.001': ('7z', '7-Zip分卷', True),
+        
+        # TAR系列
+        '.tar': ('tar', 'TAR档案', True),
+        '.tar.gz': ('tar.gz', 'GZIP压缩TAR', True),
+        '.tgz': ('tar.gz', 'GZIP压缩TAR', True),
+        '.tar.bz2': ('tar.bz2', 'BZIP2压缩TAR', True),
+        '.tbz2': ('tar.bz2', 'BZIP2压缩TAR', True),
+        '.tbz': ('tar.bz2', 'BZIP2压缩TAR', True),
+        '.tar.xz': ('tar.xz', 'XZ压缩TAR', True),
+        '.txz': ('tar.xz', 'XZ压缩TAR', True),
+        '.tar.zst': ('tar.zst', 'ZSTD压缩TAR', True),
+        '.tzst': ('tar.zst', 'ZSTD压缩TAR', True),
+        '.tar.lz4': ('tar.lz4', 'LZ4压缩TAR', True),
+        '.tlz4': ('tar.lz4', 'LZ4压缩TAR', True),
+        '.tar.lzma': ('tar.lzma', 'LZMA压缩TAR', True),
+        '.tlzma': ('tar.lzma', 'LZMA压缩TAR', True),
+        '.tar.lzo': ('tar.lzo', 'LZO压缩TAR', True),
+        '.tzo': ('tar.lzo', 'LZO压缩TAR', True),
+        
+        # GZIP/BZIP2/XZ系列
+        '.gz': ('gzip', 'GZIP压缩', True),
+        '.bz2': ('bzip2', 'BZIP2压缩', True),
+        '.xz': ('xz', 'XZ压缩', True),
+        '.zst': ('zstd', 'ZSTD压缩', True),
+        '.lz4': ('lz4', 'LZ4压缩', True),
+        '.lzma': ('lzma', 'LZMA压缩', True),
+        '.lzo': ('lzo', 'LZO压缩', True),
+        '.lzip': ('lzip', 'LZIP压缩', True),
+        '.lz': ('lzip', 'LZIP压缩', True),
+        
+        # ARJ系列
+        '.arj': ('arj', 'ARJ档案', True),
+        '.a01': ('arj', 'ARJ分卷', True),
+        '.a99': ('arj', 'ARJ分卷', True),
+        
+        # CAB系列
+        '.cab': ('cab', 'CAB档案', True),
+        
+        # LZH/LHA系列
+        '.lzh': ('lzh', 'LZH压缩档案', True),
+        '.lha': ('lzh', 'LZH压缩档案', True),
+        
+        # ARC系列
+        '.arc': ('arc', 'ARC压缩档案', True),
+        
+        # PAK系列
+        '.pak': ('pak', 'PAK档案', True),
+        
+        # Z系列
+        '.z': ('z', 'Unix压缩文件Z', True),
+        '.Z': ('z', 'Unix压缩文件Z', True),
+        
+        # UUE/XXE系列
+        '.uue': ('uue', 'UUE编码文件', True),
+        '.b64': ('b64', 'Base64编码文件', True),
+        '.xxe': ('xxe', 'XXE编码文件', True),
+        
+        # B1系列
+        '.b1': ('b1', 'B1压缩档案', True),
+        
+        # ALZ系列
+        '.alz': ('alz', 'ALZ压缩档案', True),
+        
+        # EGG系列
+        '.egg': ('egg', 'EGG压缩档案', True),
+        
+        # ZPAQ系列
+        '.zpaq': ('zpaq', 'ZPAQ压缩档案', True),
+        
+        # LZX系列
+        '.lzx': ('lzx', 'LZX压缩档案', True),
+        
+        # SZ系列
+        '.sz': ('sz', 'SZ压缩档案', True),
+        
+        # UHA系列
+        '.uha': ('uha', 'UHA压缩档案', True),
+        
+        # RZ系列
+        '.rz': ('rz', 'RZ压缩档案', True),
+        
+        # SFX系列
+        '.sfx': ('sfx', '自解压文件', True),
+        '.exe': ('sfx', '自解压文件', True),
+        
+        # ZOO系列
+        '.zoo': ('zoo', 'ZOO压缩档案', True),
+        
+        # UCA系列
+        '.uca': ('uca', 'UCA压缩档案', True),
+        
+        # ACE系列
+        '.ace': ('ace', 'ACE压缩档案', True),
+        
+        # LZO系列
+        '.lzo': ('lzo', 'LZO压缩文件', True),
+        
+        # PMD系列
+        '.pmd': ('pmd', 'PMD压缩档案', True),
+        
+        # BZ系列
+        '.bz': ('bz', 'BZ压缩文件', True),
+        
+        # CPIO系列
+        '.cpio': ('cpio', 'CPIO档案', True),
+        
+        # DEB/RPM系列
+        '.deb': ('deb', 'Debian包', True),
+        '.rpm': ('rpm', 'RPM包', True),
+        
+        # 光盘映像系列
+        '.iso': ('iso', 'ISO光盘映像', True),
+        '.nrg': ('nrg', 'Nero光盘映像', True),
+        '.mdf': ('mdf', 'Alcohol光盘映像', True),
+        '.mds': ('mds', 'Alcohol光盘映像', True),
+        '.ccd': ('ccd', 'CloneCD映像', True),
+        '.img': ('img', '光盘映像', True),
+        '.bin': ('bin', '光盘映像', True),
+        '.cue': ('cue', '光盘映像索引', True),
+        '.dmg': ('dmg', '苹果磁盘映像', True),
+        '.toast': ('toast', 'Toast光盘映像', True),
+        '.vcd': ('vcd', '虚拟光盘', True),
+        
+        # 磁盘映像系列
+        '.vhd': ('vhd', '虚拟硬盘', True),
+        '.vhdx': ('vhdx', '虚拟硬盘扩展', True),
+        '.vmdk': ('vmdk', 'VMware虚拟磁盘', True),
+        '.vdi': ('vdi', 'VirtualBox虚拟磁盘', True),
+        '.qcow2': ('qcow2', 'QEMU虚拟磁盘', True),
+        '.hdd': ('hdd', '硬盘映像', True),
+        '.hds': ('hds', '硬盘映像', True),
+        
+        # 文档格式（非压缩）
+        '.pdf': ('pdf', 'PDF文档', False),
+        '.doc': ('doc', 'Word文档', False),
+        '.xls': ('xls', 'Excel文档', False),
+        '.ppt': ('ppt', 'PowerPoint文档', False),
+        '.rtf': ('rtf', '富文本格式', False),
+        '.txt': ('txt', '文本文件', False),
+        '.html': ('html', 'HTML文档', False),
+        '.htm': ('htm', 'HTML文档', False),
+        '.xml': ('xml', 'XML文档', False),
+        '.json': ('json', 'JSON文档', False),
+        '.yaml': ('yaml', 'YAML文档', False),
+        '.yml': ('yml', 'YAML文档', False),
+        '.csv': ('csv', 'CSV文件', False),
+        '.tsv': ('tsv', 'TSV文件', False),
+        '.md': ('md', 'Markdown文档', False),
+        '.rst': ('rst', 'reStructuredText文档', False),
+        
+        # 可执行文件
+        '.dll': ('dll', '动态链接库', False),
+        '.so': ('so', '共享库', False),
+        '.dylib': ('dylib', 'macOS动态库', False),
+        '.class': ('class', 'Java类文件', False),
+        '.dex': ('dex', 'Android Dex文件', False),
+        '.msi': ('msi', 'Windows安装包', True),
+        '.msm': ('msm', 'Windows合并模块', True),
+        '.msp': ('msp', 'Windows补丁包', True),
+        
+        # 媒体文件
+        '.mp3': ('mp3', 'MP3音频', False),
+        '.mp4': ('mp4', 'MP4视频', False),
+        '.avi': ('avi', 'AVI视频', False),
+        '.mkv': ('mkv', 'Matroska视频', False),
+        '.jpg': ('jpg', 'JPEG图像', False),
+        '.jpeg': ('jpeg', 'JPEG图像', False),
+        '.png': ('png', 'PNG图像', False),
+        '.gif': ('gif', 'GIF图像', False),
+        '.bmp': ('bmp', 'BMP图像', False),
+        '.wav': ('wav', 'WAV音频', False),
+        '.flac': ('flac', 'FLAC音频', False),
+        '.ogg': ('ogg', 'OGG音频', False),
+        '.webm': ('webm', 'WebM视频', False),
+        '.flv': ('flv', 'Flash视频', False),
+        '.wmv': ('wmv', 'Windows媒体视频', False),
+        '.tiff': ('tiff', 'TIFF图像', False),
+        '.tif': ('tif', 'TIFF图像', False),
+        '.webp': ('webp', 'WebP图像', False),
+        '.heic': ('heic', 'HEIC图像', False),
+        '.heif': ('heif', 'HEIF图像', False),
+        '.ico': ('ico', '图标文件', False),
+        '.svg': ('svg', '矢量图形', False),
+        '.psd': ('psd', 'Photoshop文档', False),
+        '.raw': ('raw', '原始图像', False),
+        
+        # 数据库文件
+        '.sqlite': ('sqlite', 'SQLite数据库', False),
+        '.db': ('db', '数据库文件', False),
+        '.db3': ('db3', '数据库文件', False),
+        '.sqlitedb': ('sqlite', 'SQLite数据库', False),
+        
+        # 种子文件
+        '.torrent': ('torrent', 'BitTorrent种子', False),
+        
+        # 更多压缩格式
+        '.lzf': ('lzf', 'LZF压缩文件', True),
+        '.lzop': ('lzop', 'LZOP压缩文件', True),
+        '.zlib': ('zlib', 'zlib压缩数据', True),
+        '.pkg': ('pkg', '软件包文件', True),
+        '.app': ('app', '应用程序包', True),
+        '.bundle': ('bundle', '捆绑包', True),
+        '.pax': ('pax', 'PAX归档', True),
+        '.shar': ('shar', 'Shell归档', True),
+        '.wim': ('wim', 'Windows映像', True),
+        '.swm': ('swm', 'Windows分卷映像', True),
+        '.esd': ('esd', 'Windows电子软件下载', True),
+        '.ppkg': ('ppkg', 'Windows预配包', True),
+        '.appx': ('appx', 'Windows应用包', True),
+        '.appxbundle': ('appxbundle', 'Windows应用捆绑包', True),
+        '.msix': ('msix', 'MSIX应用包', True),
+        '.msixbundle': ('msixbundle', 'MSIX应用捆绑包', True),
+        '.xap': ('xap', 'Silverlight应用包', True),
+        '.xpi': ('xpi', 'Firefox扩展', True),
+        '.crx': ('crx', 'Chrome扩展', True),
+        '.safariextz': ('safariextz', 'Safari扩展', True),
+        '.oxt': ('oxt', 'OpenOffice扩展', True),
+        
+        # 日志/缓存文件
+        '.log': ('log', '日志文件', False),
+        '.cache': ('cache', '缓存文件', False),
+        '.tmp': ('tmp', '临时文件', False),
+        '.bak': ('bak', '备份文件', False),
+    }

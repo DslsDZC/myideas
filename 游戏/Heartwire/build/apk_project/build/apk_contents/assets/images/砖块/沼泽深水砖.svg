@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <defs>
+    <pattern id="n20" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="1" fill="#2a4a3a" opacity="0.4"/>
+      <rect x="2" y="1" width="1" height="1" fill="#1a3a2a" opacity="0.3"/>
+    </pattern>
+  </defs>
+  <rect x="2" y="2" width="28" height="28" fill="#1a2a1a"/>
+  <rect x="2" y="2" width="28" height="28" fill="#2a4a3a" opacity="0.6"/>
+  <rect x="2" y="2" width="28" height="28" fill="url(#n20)"/>
+  <!-- 水波纹 -->
+  <path d="M 4,14 C 8,12 12,16 16,14 C 20,12 24,16 28,14" fill="none" stroke="#4a7a6a" stroke-width="1" opacity="0.3"/>
+  <path d="M 4,20 C 10,18 14,22 20,20 C 24,18 28,22 28,20" fill="none" stroke="#4a7a6a" stroke-width="1" opacity="0.2"/>
+  <rect x="2" y="2" width="28" height="28" fill="none" stroke="#0a1a0a" stroke-width="2"/>
+</svg>

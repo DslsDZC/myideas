@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <defs>
+    <pattern id="n11" x="0" y="0" width="4" height="8" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#5a4a2a" opacity="0.3"/>
+      <rect x="0" y="2" width="4" height="1" fill="#4a3a1a" opacity="0.2"/>
+      <rect x="0" y="4" width="4" height="1" fill="#5a4a2a" opacity="0.25"/>
+      <rect x="0" y="6" width="4" height="1" fill="#3a2a0a" opacity="0.15"/>
+    </pattern>
+  </defs>
+  <rect x="2" y="2" width="28" height="28" fill="#4a3a1a"/>
+  <rect x="2" y="2" width="28" height="28" fill="#6a5a3a" opacity="0.8"/>
+  <rect x="2" y="2" width="28" height="28" fill="url(#n11)"/>
+  <!-- 木节 -->
+  <ellipse cx="10" cy="12" rx="3" ry="2" fill="#3a2a0a" opacity="0.5"/>
+  <ellipse cx="24" cy="22" rx="2" ry="3" fill="#3a2a0a" opacity="0.4"/>
+  <rect x="2" y="2" width="28" height="28" fill="none" stroke="#2a1a0a" stroke-width="2"/>
+  <!-- 钉子 -->
+  <circle cx="8" cy="8" r="1.5" fill="#8a8a8a" opacity="0.6"/>
+  <circle cx="24" cy="24" r="1.5" fill="#8a8a8a" opacity="0.5"/>
+</svg>

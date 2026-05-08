@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <rect x="2" y="2" width="28" height="28" fill="#ddeedd"/>
+  <rect x="2" y="2" width="28" height="28" fill="#eeffee" opacity="0.5"/>
+  <!-- 弹窗标题栏 -->
+  <rect x="2" y="2" width="28" height="6" fill="#3344aa" opacity="0.8"/>
+  <!-- 关闭按钮 -->
+  <rect x="26" y="3" width="3" height="3" fill="#aaccee" opacity="0.6"/>
+  <line x1="26" y1="3" x2="29" y2="6" stroke="#3344aa" stroke-width="0.8"/>
+  <line x1="29" y1="3" x2="26" y2="6" stroke="#3344aa" stroke-width="0.8"/>
+  <!-- 错误文字 -->
+  <text x="16" y="16" font-family="monospace" font-size="6" fill="#aa3344" opacity="0.5" text-anchor="middle">ERROR</text>
+  <text x="16" y="24" font-family="monospace" font-size="5" fill="#3344aa" opacity="0.4" text-anchor="middle">HEART</text>
+  <!-- 按钮 -->
+  <rect x="10" y="26" width="12" height="3" fill="#ccddee" stroke="#3344aa" stroke-width="0.5" opacity="0.6"/>
+  <rect x="2" y="2" width="28" height="28" fill="none" stroke="#3344aa" stroke-width="2"/>
+</svg>

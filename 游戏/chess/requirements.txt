@@ -1,0 +1,17 @@
+# AlphaZero象棋AI依赖
+
+# 核心依赖
+numpy>=1.19.0
+
+# PyTorch (训练用)
+torch>=1.9.0
+
+# ONNX (推理用)
+onnx>=1.10.0
+onnxruntime>=1.10.0
+
+# 可视化
+tensorboard>=2.8.0
+
+# 工具
+tqdm>=4.62.0

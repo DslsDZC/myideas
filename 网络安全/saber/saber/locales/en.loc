@@ -1,0 +1,17 @@
+welcome = saber - Recon & Attack Toolkit
+usage = Usage: saber ? <target>        Full recon
+       saber go <svc> <target>   Targeted attack
+remote_file = Remote file detected: {}
+local_file = Local file detected: {}
+network_target = Network target detected: {}
+unknown_target = Unknown target type: {}
+invalid_args = Insufficient arguments, please provide a target
+unknown_cmd = Unknown command: {}
+downloading = Downloading file...
+download_done = Download complete, size: {} bytes
+analyze_start = Starting file analysis: {}
+scan_start = Starting network scan...
+attack_not_ready = Attack module not implemented yet
+agent_connect = Connecting to agent {}:{} to get file: {}
+password_prompt = Password > 
+username_prompt = Username: 

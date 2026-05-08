@@ -1,0 +1,63 @@
+{
+  "rendering": {
+    "performance": {
+      "description": "性能优先配置 - 最大化帧率",
+      "config": {
+        "target_fps": 700,
+        "vsync": false,
+        "particle_count": 50,
+        "spark_count": 10,
+        "enable_fog": false,
+        "enable_particles": false,
+        "enable_glows": false,
+        "enable_lines": false,
+        "enable_dither": false,
+        "enable_culling": true,
+        "enable_batching": true,
+        "show_performance": true,
+        "enable_fps_monitor": false
+      }
+    },
+    "balanced": {
+      "description": "平衡配置 - 平衡性能和视觉效果",
+      "config": {
+        "target_fps": 60,
+        "vsync": true,
+        "particle_count": 100,
+        "spark_count": 20,
+        "enable_fog": true,
+        "enable_particles": true,
+        "enable_glows": true,
+        "enable_lines": true,
+        "enable_dither": true,
+        "enable_culling": true,
+        "enable_batching": true,
+        "show_performance": false,
+        "enable_fps_monitor": false
+      }
+    },
+    "quality": {
+      "description": "高质量配置 - 最大化视觉效果",
+      "config": {
+        "target_fps": 30,
+        "vsync": true,
+        "particle_count": 200,
+        "spark_count": 50,
+        "enable_fog": true,
+        "enable_particles": true,
+        "enable_glows": true,
+        "enable_lines": true,
+        "enable_dither": true,
+        "enable_culling": true,
+        "enable_batching": true,
+        "show_performance": true,
+        "enable_fps_monitor": false
+      }
+    }
+  },
+  "presets": {
+    "high_performance": "性能优先配置",
+    "balanced": "平衡配置",
+    "high_quality": "高质量配置"
+  }
+}

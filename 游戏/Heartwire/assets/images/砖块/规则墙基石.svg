@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <rect x="2" y="2" width="28" height="28" fill="#0a0a0a"/>
+  <rect x="2" y="2" width="28" height="28" fill="#1a1a1a" opacity="0.8"/>
+  <!-- 规则文字残影 -->
+  <text x="16" y="18" font-family="monospace" font-size="8" fill="#ffffff" opacity="0.08" text-anchor="middle">RULE</text>
+  <line x1="6" y1="10" x2="26" y2="10" stroke="#ffffff" stroke-width="0.5" opacity="0.06"/>
+  <line x1="6" y1="22" x2="20" y2="22" stroke="#ffffff" stroke-width="0.5" opacity="0.05"/>
+  <rect x="2" y="2" width="28" height="28" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.15"/>
+</svg>

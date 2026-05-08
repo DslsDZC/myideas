@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="128" height="128">
+  <defs>
+    <pattern id="n16" x="0" y="0" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="1" fill="#aaccee" opacity="0.2"/>
+      <rect x="2" y="2" width="1" height="1" fill="#88aacc" opacity="0.15"/>
+    </pattern>
+  </defs>
+  <rect x="2" y="2" width="28" height="28" fill="#4a5a6a"/>
+  <rect x="2" y="2" width="28" height="28" fill="#6a8a9a" opacity="0.5"/>
+  <rect x="2" y="2" width="28" height="28" fill="url(#n16)"/>
+  <!-- 玻璃反光 -->
+  <line x1="4" y1="4" x2="20" y2="4" stroke="#ccddee" stroke-width="2" opacity="0.4"/>
+  <line x1="4" y1="4" x2="4" y2="16" stroke="#ccddee" stroke-width="1.5" opacity="0.25"/>
+  <!-- 镜面反射点 -->
+  <circle cx="8" cy="8" r="2" fill="#ffffff" opacity="0.3"/>
+  <rect x="2" y="2" width="28" height="28" fill="none" stroke="#3a4a5a" stroke-width="2"/>
+</svg>
